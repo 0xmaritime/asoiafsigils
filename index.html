@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Houses of Westeros</title>
+<script>try{const t=localStorage.getItem("asoiaf-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="claude:search" content="A browsable roll of arms for the noble houses of Westeros from A Song of Ice and Fire, 353 houses with their coats of arms and words. Sort the houses by region or alphabetically, search by name, charge or colour, and open each house's page on A Wiki of Ice and Fire. A companion page ranks the sigils in a tier list. Looks like a heraldic armorial: rows of painted sigil shields on white with a crimson banner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +17,15 @@ html{scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--red);color:#fff;padding-block:clamp(28px,4vw,56px) 0}
-h1{font:700 clamp(32px,5vw,52px)/1.05 Cinzel,Georgia,serif;margin:0 0 10px}
-header p{margin:0;max-width:62ch;color:#f6dcdd}
-header a{color:#fff}
-.nav{margin:0 0 10px;font-weight:600}
-.great{display:flex;gap:clamp(8px,2vw,22px);overflow-x:auto;padding:28px 0 0;margin-top:8px;align-items:flex-end}
-.great a{flex:none;display:grid;justify-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13px;width:84px;text-align:center;padding-bottom:18px}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding-block:18px}
+header .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(26px,3.5vw,38px)/1.05 Cinzel,Georgia,serif;margin:0;color:var(--ink)}
+header .top nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header .top nav a{color:var(--redt);font-weight:600}
+#theme{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+#theme:hover{border-color:var(--red)}
+.great{display:flex;gap:clamp(8px,2vw,22px);overflow-x:auto;padding:18px 0 0;align-items:flex-end}
+.great a{flex:none;display:grid;justify-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:13px;width:84px;text-align:center;padding-bottom:2px}
 .great a:hover span,.great a:focus-visible span{text-decoration:underline}
 .great svg,.great img{width:64px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
@@ -57,9 +60,10 @@ footer a{color:var(--redt)}
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>Houses of Westeros</h1>
-  <p class="nav"><a href="tiers.html">Make a sigil tier list</a></p>
-  <p>Every noble house of Westeros whose coat of arms is described in A Song of Ice and Fire, with its arms and words. Each house links to its page on A Wiki of Ice and Fire.</p>
+  <div class="top">
+   <h1>Houses of Westeros</h1>
+   <nav><a href="tiers.html">Tier list</a><button id="theme" type="button" aria-label="Switch colour theme"></button></nav>
+  </div>
   <nav class="great" id="great" aria-label="The Great Houses"></nav>
  </div>
 </header>
@@ -141,6 +145,13 @@ jump.addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a)return; 
 addEventListener("claude:export",e=>e.detail.setRows("#list",H.map(h=>({House:h.n,Region:h.r,Arms:h.a,Words:h.w,Extinct:h.x?"Yes":"",Wiki:url(h)}))));
 render();
 }
+</script>
+<script>
+{const b=document.getElementById("theme"),r=document.documentElement;
+const cur=()=>r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const show=()=>{b.textContent=cur()==="dark"?"Light theme":"Dark theme"};
+b.addEventListener("click",()=>{r.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("asoiaf-theme",r.dataset.theme)}catch(e){}show()});
+show();}
 </script>
 </body>
 </html>

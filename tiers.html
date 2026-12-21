@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Westeros sigil tier list</title>
+<script>try{const t=localStorage.getItem("asoiaf-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="claude:search" content="A tier list maker for the sigils of the noble houses of Westeros from A Song of Ice and Fire. Search the 353 house sigils and drag them into ranked tiers, or park them in a limbo box until you decide. Tiers can be renamed, added and removed, and the ranking is saved in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +16,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .wrap{max-width:1400px;margin:0 auto}
-header{background:var(--red);color:#fff;padding-block:22px}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
-h1{font:700 clamp(28px,4vw,44px)/1.05 Cinzel,Georgia,serif;margin:0}
-header nav a{color:#fff;font-weight:600}
-header p{margin:6px 0 0;color:#f6dcdd;flex-basis:100%;max-width:70ch}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding-block:18px}
+header .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(26px,3.5vw,38px)/1.05 Cinzel,Georgia,serif;margin:0;color:var(--ink)}
+header .top nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header .top nav a{color:var(--redt);font-weight:600}
+#theme{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+#theme:hover{border-color:var(--red)}
 main{display:grid;gap:20px;padding-block:20px 120px}
 @media(min-width:760px){main{grid-template-columns:minmax(0,1fr) minmax(270px,400px);align-items:start}#poolbox{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}#pool{overflow-y:auto;flex:1}}
 h2{font:700 22px/1.1 Cinzel,Georgia,serif;margin:0}
@@ -52,6 +55,7 @@ button:focus-visible,input:focus-visible,.sig:focus-visible{outline:3px solid va
 #pool{background:transparent;padding:0;min-height:120px}
 #count{color:var(--soft);font-size:15px}
 .empty{color:var(--soft);font-size:15px;padding:6px}
+html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
 #ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:.9;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 #ghost img{width:64px;height:74px;object-fit:contain}
 #place{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),900px);background:var(--bg);border:1px solid var(--red);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
@@ -65,9 +69,10 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>Sigil tier list</h1>
-  <nav><a href="index.html">All houses</a></nav>
-  <p>Drag sigils from the house list into a tier, or park them in limbo until you decide. You can also tap a sigil, then pick where it goes. Your tier list is saved in this browser.</p>
+  <div class="top">
+   <h1>Sigil tier list</h1>
+   <nav><a href="index.html">All houses</a><button id="theme" type="button" aria-label="Switch colour theme"></button></nav>
+  </div>
  </div>
 </header>
 <main class="band wrap">
@@ -153,12 +158,13 @@ function showMark(zone,idx){
 }
 document.addEventListener("pointerdown",e=>{
  const s=e.target.closest(".sig"); if(!s||e.button>0) return;
+ if(e.pointerType==="mouse") e.preventDefault(); // stops the browser starting a text selection
  drag={n:s.dataset.n,el:s,x:e.clientX,y:e.clientY,on:false};
 });
 document.addEventListener("pointermove",e=>{
  if(!drag) return;
  if(!drag.on){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
-  drag.on=true; drag.el.classList.add("gone");
+  drag.on=true; drag.el.classList.add("gone"); document.documentElement.classList.add("dragging"); getSelection()?.removeAllRanges();
   ghost=document.createElement("div"); ghost.id="ghost"; ghost.innerHTML=`<img src="${drag.el.querySelector("img").src}" alt="">`; document.body.appendChild(ghost); }
  e.preventDefault();
  ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px";
@@ -170,7 +176,7 @@ document.addEventListener("pointermove",e=>{
 },{passive:false});
 function endDrag(e){
  if(!drag) return;
- const d=drag; drag=null;
+ const d=drag; drag=null; document.documentElement.classList.remove("dragging");
  if(!d.on){ return; }
  ghost?.remove(); ghost=null; overZone?.classList.remove("over");
  const z=e && zoneAt(e.clientX,e.clientY);
@@ -184,7 +190,7 @@ function endDrag(e){
 }
 let suppressClick=false;
 document.addEventListener("pointerup",endDrag);
-document.addEventListener("pointercancel",()=>{ if(drag?.on){ ghost?.remove(); ghost=null; mark?.remove(); overZone?.classList.remove("over"); render(); } drag=null; });
+document.addEventListener("pointercancel",()=>{ document.documentElement.classList.remove("dragging"); if(drag?.on){ ghost?.remove(); ghost=null; mark?.remove(); overZone?.classList.remove("over"); render(); } drag=null; });
 
 // ---- tap to place ----
 const place=document.getElementById("place"), placeT=document.getElementById("placeT"), placeB=document.getElementById("placeB");
@@ -216,6 +222,13 @@ q.addEventListener("input",renderPool);
 addEventListener("claude:export",e=>e.detail.setRows("#tiers",[...S.tiers.flatMap(t=>t.items.map(n=>({Tier:t.label,House:n}))),...S.limbo.map(n=>({Tier:"Limbo",House:n}))]));
 render();
 }
+</script>
+<script>
+{const b=document.getElementById("theme"),r=document.documentElement;
+const cur=()=>r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const show=()=>{b.textContent=cur()==="dark"?"Light theme":"Dark theme"};
+b.addEventListener("click",()=>{r.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("asoiaf-theme",r.dataset.theme)}catch(e){}show()});
+show();}
 </script>
 </body>
 </html>
