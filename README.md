@@ -5,6 +5,7 @@ A browsable roll of arms for the noble houses of Westeros in *A Song of Ice and 
 - Organize houses by region or from A to Z
 - Search by house name, arms or words
 - Every house links to its page on [A Wiki of Ice and Fire](https://awoiaf.westeros.org)
+- A tier list page (`tiers.html`): drag sigils into tiers or park them in limbo. Tiers can be renamed, added and removed, and the list is saved in your browser.
 
 It's a static site: open `index.html`, or serve the folder with GitHub Pages.
 

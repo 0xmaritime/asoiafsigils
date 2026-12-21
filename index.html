@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Houses of Westeros</title>
-<meta name="claude:search" content="A browsable roll of arms for the noble houses of Westeros from A Song of Ice and Fire, 353 houses with their coats of arms and words. Sort the houses by region or alphabetically, search by name, charge or colour, and open each house's page on A Wiki of Ice and Fire. Looks like a heraldic armorial: rows of painted sigil shields on white with a crimson banner.">
+<meta name="claude:search" content="A browsable roll of arms for the noble houses of Westeros from A Song of Ice and Fire, 353 houses with their coats of arms and words. Sort the houses by region or alphabetically, search by name, charge or colour, and open each house's page on A Wiki of Ice and Fire. A companion page ranks the sigils in a tier list. Looks like a heraldic armorial: rows of painted sigil shields on white with a crimson banner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@ header{background:var(--red);color:#fff;padding-block:clamp(28px,4vw,56px) 0}
 h1{font:700 clamp(32px,5vw,52px)/1.05 Cinzel,Georgia,serif;margin:0 0 10px}
 header p{margin:0;max-width:62ch;color:#f6dcdd}
 header a{color:#fff}
+.nav{margin:0 0 10px;font-weight:600}
 .great{display:flex;gap:clamp(8px,2vw,22px);overflow-x:auto;padding:28px 0 0;margin-top:8px;align-items:flex-end}
 .great a{flex:none;display:grid;justify-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13px;width:84px;text-align:center;padding-bottom:18px}
 .great a:hover span,.great a:focus-visible span{text-decoration:underline}
@@ -57,6 +58,7 @@ footer a{color:var(--redt)}
 <header class="band">
  <div class="wrap">
   <h1>Houses of Westeros</h1>
+  <p class="nav"><a href="tiers.html">Make a sigil tier list</a></p>
   <p>Every noble house of Westeros whose coat of arms is described in A Song of Ice and Fire, with its arms and words. Each house links to its page on A Wiki of Ice and Fire.</p>
   <nav class="great" id="great" aria-label="The Great Houses"></nav>
  </div>
