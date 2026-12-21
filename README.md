@@ -1,6 +1,6 @@
 # Houses of Westeros
 
-A browsable roll of arms for the noble houses of Westeros in *A Song of Ice and Fire*: 353 houses, each with its sigil, coat of arms, words and a link to its page on A Wiki of Ice and Fire.
+A browsable roll of arms for the noble houses of Westeros in *A Song of Ice and Fire*: 350 houses, each with its sigil, coat of arms, words and a link to its page on A Wiki of Ice and Fire.
 
 - Organize houses by region or from A to Z
 - Search by house name, arms or words
